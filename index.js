@@ -18,17 +18,19 @@ if (calendarDownload) {
     calendarDownload.addEventListener('click', function (e) {
         e.preventDefault();
         const upcomingTalks = document.querySelectorAll('#upcoming-talks .talk');
+        const escapeCalendarText = text => text.replace(/([\\,;])/g, '\\$1').replace(/\r\n|\r|\n/g, '\\n');
         let description = "Upcoming Speakers:\\n";
         upcomingTalks.forEach(talk => {
             const title = talk.querySelector('h3').textContent.trim();
             const speaker = talk.querySelector('p').textContent.trim();
-            description += `- ${title} // ${speaker}\\n`;
+            description += `- ${escapeCalendarText(title)} // ${escapeCalendarText(speaker)}\\n`;
         });
-        const rawDate = document.getElementById('eventDate').textContent.trim().replace("'", "20");
+        const eventDate = document.getElementById('eventDate');
+        const rawDate = eventDate.textContent.trim().replace("'", "20");
         const rawTime = document.getElementById('eventTime').textContent.trim();
         const locationNode = document.querySelector('.location');
         const location = locationNode ? locationNode.textContent.replace(/\s+/g, ' ').trim() : "";
-        const startObj = new Date(`${rawDate} ${rawTime}`);
+        const startObj = new Date(eventDate.getAttribute('datetime') || `${rawDate} ${rawTime}`);
         const endObj = new Date(startObj.getTime() + 1 * 60 * 60 * 1000);
 
         // Helper function to format JS Date objects into ICS datetime strings (YYYYMMDDTHHMMSSZ)
@@ -53,7 +55,7 @@ DTSTART:${formatICSDate(startObj)}
 DTEND:${formatICSDate(endObj)}
 SUMMARY:Axis Mundi Science Pub Talks
 DESCRIPTION:${description}
-LOCATION:${location}
+LOCATION:${escapeCalendarText(location)}
 END:VEVENT
 END:VCALENDAR`;
         const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
