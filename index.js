@@ -206,6 +206,21 @@ if (lightbox) {
 /* --- Past Events Logic --- */
 
 const PAST_EVENTS_CONFIG = {
+    event5: {
+        date: "December 14, 2026",
+        talks: [
+            {
+                title: "Into Space with Microalgae",
+                speaker: "Katarína Molnárová, Mendel University",
+                abstractEn: "As interest grows in long-duration space missions and in building bases beyond Earth, so does the need for sustainable systems that allow crews to live self-sufficiently. Microalgae and cyanobacteria could help crews produce food, oxygen, bioactive compounds, biofertilizers and biofuels. They could also help recycle waste, clean up pollutants and make use of local resources. We’ll explore how these organisms could be used in space, how they withstand extreme conditions and what makes them difficult to grow beyond Earth. We’ll look at how they could become a key part of future bioregenerative life support systems and help sustain a long-term human presence in space."
+            },
+            {
+                title: "Stavební povolení pro mozek: Když hormonům do projektu kecají dvojití agenti",
+                speaker: "Klára Pěchoučková, Masaryk University",
+                abstractEn: "Vývoj lidského mozku je ta nejsložitější stavba, jakou si dokážete představit. Aby se miliardy nervových buněk správně propojily, potřebují přesný harmonogram a spolehlivé „stavbyvedoucí“ – hormony štítné žlázy. Právě ty v raných fázích života udávají tempo i směr. Co se ale stane, když na staveniště proniknou nezvaní hosté?\n\nDnes jsme denně obklopeni stovkami chemikálií z běžných věcí kolem nás – z plastů, elektroniky nebo třeba obyčejného domácího prachu. Některé z nich, takzvané endokrinní disruptory, fungují jako dokonalí dvojití agenti. Přirozeným hormonům se podobají natolik, že dokážou oklamat buňky, rozhodit křehkou hormonální rovnováhu a potichu přepsat původní stavební plány.\n\nProč je vyvíjející se mozek před narozením a v raném dětství tak zranitelný a jak dokážou i stopové dávky běžných chemikálií zbrzdit růst nervové sítě? Přijďte nahlédnout pod pokličku moderní toxikologie a zjistit, jak tyhle tiché sabotéry v laboratoři odhalujeme dřív, než stihnou napáchat nevratné škody."
+            }
+        ]
+    },
     event4: {
         date: "November 18, 2026",
         talks: [
@@ -327,6 +342,17 @@ function renderPastEvents() {
 /* --- Gallery Logic --- */
 
 const GALLERY_CONFIG = [
+    {
+        id: "event5",
+        date: "14-12-2026",
+        folder: "assets/images/14-12-2026",
+        images: [
+            "PXL_20261214_181815379.jpg",
+            "PXL_20261214_181913387.jpg",
+            "PXL_20261214_182012177.jpg",
+            "PXL_20261214_190715841.jpg"
+        ]
+    },
     {
         id: "event4",
         date: "18-11-2026",
@@ -668,7 +694,26 @@ function initMailingList() {
     }
 }
 
+function initSnowfall() {
+    const snowfall = document.querySelector('.snowfall');
+    if (!snowfall) return;
+
+    const flakeCount = 24;
+    for (let index = 0; index < flakeCount; index++) {
+        const flake = document.createElement('span');
+        const duration = 10 + Math.random() * 12;
+        flake.style.left = `${(index + Math.random()) / flakeCount * 100}%`;
+        flake.style.setProperty('--flake-size', `${10 + Math.random() * 12}px`);
+        flake.style.setProperty('--flake-drift', `${Math.random() * 100 - 50}px`);
+        flake.style.opacity = 0.28 + Math.random() * 0.32;
+        flake.style.animationDuration = `${duration}s`;
+        flake.style.animationDelay = `${-Math.random() * duration}s`;
+        snowfall.appendChild(flake);
+    }
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+    initSnowfall();
     renderGallery();
     renderPastEvents();
     initEventModal();
